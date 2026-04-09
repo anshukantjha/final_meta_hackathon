@@ -1,0 +1,34 @@
+name: sre-k8s-env
+version: "1.0.0"
+description: >
+  Simulated Kubernetes SRE environment for reinforcement learning.
+  An LLM agent acts as a Site Reliability Engineer diagnosing and remediating
+  cluster incidents (CrashLoopBackOff, high latency, OOMKill) without a real cluster.
+  Three tasks of varying difficulty with dense reward signals.
+ 
+author: ""   # your name here
+license: MIT
+ 
+tasks:
+  - id: pod_crash_loop
+    difficulty: medium
+    description: "Remediate OOMKilled pod in CrashLoopBackOff"
+  - id: high_latency
+    difficulty: hard
+    description: "Diagnose and fix P99 latency exceeding SLO by 8x"
+  - id: node_out_of_memory
+    difficulty: hard
+    description: "Restore cluster stability after node OOM and pod evictions"
+ 
+endpoints:
+  reset: POST /reset
+  step:  POST /step
+  state: GET  /state
+  tasks: GET  /tasks
+  grader: GET /grader
+  baseline: GET /baseline
+  health: GET /health
+ 
+docker:
+  port: 7860
+  base_image: ghcr.io/meta-pytorch/openenv-base:latest
